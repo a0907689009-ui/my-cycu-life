@@ -631,17 +631,26 @@ if (bubble) {
   bubble.style.display = "block";
   bubble.style.cursor = "pointer";
 
-  bubble.onclick = function() {
-    const newMessage = replies[
+ 
+let currentMessage = message;
+
+bubble.onclick = function() {
+  let newMessage;
+
+  do {
+    newMessage = replies[
       Math.floor(Math.random() * replies.length)
     ];
+  } while (newMessage === currentMessage);
 
-    bubble.textContent = newMessage;
+  currentMessage = newMessage;
+  bubble.textContent = newMessage;
 
-    bubble.style.animation = "none";
-    bubble.offsetHeight;
-    bubble.style.animation = "bubbleAppear 0.4s ease";
-  };
+  bubble.style.animation = "none";
+  bubble.offsetHeight;
+  bubble.style.animation = "bubbleAppear 0.4s ease";
+};
+
 }
   }, 1500);
 });
