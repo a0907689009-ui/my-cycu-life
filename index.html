@@ -626,10 +626,23 @@ window.addEventListener("load", function() {
   setTimeout(function() {
     const bubble = document.getElementById(character + "-greeting");
 
-    if (bubble) {
-      bubble.textContent = message;
-      bubble.style.display = "block";
-    }
+if (bubble) {
+  bubble.textContent = message;
+  bubble.style.display = "block";
+  bubble.style.cursor = "pointer";
+
+  bubble.onclick = function() {
+    const newMessage = replies[
+      Math.floor(Math.random() * replies.length)
+    ];
+
+    bubble.textContent = newMessage;
+
+    bubble.style.animation = "none";
+    bubble.offsetHeight;
+    bubble.style.animation = "bubbleAppear 0.4s ease";
+  };
+}
   }, 1500);
 });
 
