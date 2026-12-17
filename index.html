@@ -74,14 +74,15 @@
       margin-top: 25px;
     }
 
-    .character {
-      background: rgba(255,255,255,0.8);
-      border: 1px solid #F1D0DE;
-      border-radius: 22px;
-      padding: 25px 15px;
-      text-align: center;
-    }
-
+.character {
+  background: rgba(255,255,255,0.8);
+  border: 1px solid #F1D0DE;
+  border-radius: 22px;
+  padding: 25px 15px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
     .avatar {
       width: 100px;
       height: 100px;
@@ -380,6 +381,9 @@ footer {
   text-align: center;
   box-shadow: 0 4px 12px #d99ab833;
   position: relative;
+  z-index: 5;
+  pointer-events: auto;
+  cursor: pointer;
   animation: bubbleAppear 0.4s ease;
 }
 
@@ -630,7 +634,7 @@ if (bubble) {
   bubble.textContent = message;
   bubble.style.display = "block";
   bubble.style.cursor = "pointer";
-
+alert("泡泡已經成功執行！");
  
 let currentMessage = message;
 
