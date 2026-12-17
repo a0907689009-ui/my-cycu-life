@@ -363,7 +363,49 @@ footer {
   cursor: pointer;
   font-size: 12px;
 }
+/* ===== 天城兄弟頭像對話泡泡 ===== */
 
+.speech-bubble {
+  display: none;
+  width: 100%;
+  box-sizing: border-box;
+  background: #FFF8F5;
+  color: #72505D;
+  border: 2px solid #F5C6D6;
+  border-radius: 18px;
+  padding: 12px 14px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: center;
+  box-shadow: 0 4px 12px #d99ab833;
+  position: relative;
+  animation: bubbleAppear 0.4s ease;
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 14px;
+  height: 14px;
+  background: #FFF8F5;
+  border-right: 2px solid #F5C6D6;
+  border-bottom: 2px solid #F5C6D6;
+}
+
+@keyframes bubbleAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
   </style>
 </head>
 
@@ -406,7 +448,10 @@ footer {
 
     <section class="characters" id="characters">
 
-    <div class="character">
+<div class="character">
+
+  <div class="speech-bubble" id="rinne-greeting"></div>
+
   <div class="avatar">
     <img src="rinne.png.jpg" alt="天城燐音">
   </div>
@@ -417,7 +462,10 @@ footer {
   </p>
 </div>
 
-   <div class="character">
+ <div class="character">
+
+  <div class="speech-bubble" id="hiiro-greeting"></div>
+
   <div class="avatar">
     <img src="hiiro.jpg.jpg" alt="天城一彩">
   </div>
@@ -552,6 +600,7 @@ async function sendChat(character) {
   messages.scrollTop = messages.scrollHeight;
 }
 
+
 window.addEventListener("load", function() {
   const greetings = {
     rinne: [
@@ -575,14 +624,12 @@ window.addEventListener("load", function() {
   const message = replies[Math.floor(Math.random() * replies.length)];
 
   setTimeout(function() {
-    const messages = document.getElementById("chat-messages");
-    const bubble = document.createElement("div");
+    const bubble = document.getElementById(character + "-greeting");
 
-    bubble.className = "chat-bubble " + character;
-    bubble.textContent = message;
-
-    messages.appendChild(bubble);
-    messages.scrollTop = messages.scrollHeight;
+    if (bubble) {
+      bubble.textContent = message;
+      bubble.style.display = "block";
+    }
   }, 1500);
 });
 
