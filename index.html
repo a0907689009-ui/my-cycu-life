@@ -608,25 +608,55 @@ async function sendChat(character) {
 window.addEventListener("load", function() {
   const greetings = {
     rinne: [
-      "喲～莓君，今天也來啦？咱還以為妳把這裡忘了呢～",
-      "今天的學分進度如何啊？要不要讓咱幫妳看看？",
-      "哈哈，終於有空來休息啦？別把自己逼得太緊喔。",
-      "喂～莓君，今天有沒有好好吃飯啊？可別只顧著讀書。",
-      "咱剛好在這裡打發時間，既然妳來了，就陪咱聊兩句吧？"
-    ],
+  "喲～莓君，今天也來啦？咱還以為妳把這裡忘了呢～",
+  "今天的學分進度如何啊？要不要讓咱幫妳看看？",
+  "哈哈，終於有空來休息啦？別把自己逼得太緊喔。",
+  "喂～莓君，今天有沒有好好吃飯啊？可別只顧著讀書。",
+  "咱剛好在這裡打發時間，既然妳來了，就陪咱聊兩句吧？",
+  "一彩那傢伙又在認真研究學分了，哈哈哈！",
+  "喂～一彩，別一直催莓君啦，讓人家喘口氣嘛。",
+  "咱看一彩比莓君還緊張畢業的事呢～"
+],
     hiiro: [
       "莓君！歡迎回來！今天也要一起努力喔！",
       "今天有沒有什麼值得開心的事情呢？我想聽！",
       "莓君！如果遇到困難，記得可以找我們幫忙！",
       "我剛剛和哥哥聊到妳呢！哥哥說妳最近很努力！",
-      "今天也要加油！不過休息也是很重要的喔！"
+      "今天也要加油！不過休息也是很重要的喔！",
+      "哥哥！你不要一直取笑我啦！",
+"哥哥明明也很在意莓君的學分吧？",
+"我覺得哥哥才是最需要被監督的人！"
     ]
   };
+const brotherTalk = [
+  {
+    rinne: "喂～一彩，你是不是又在偷偷研究莓君的學分？",
+    hiiro: "我是在認真幫莓君！哥哥才不要在旁邊偷懶！"
+  },
+  {
+    rinne: "哈哈哈，一彩，你比莓君還在意畢業的事情呢～",
+    hiiro: "哥哥明明也很在意吧！不要假裝不在乎！"
+  },
+  {
+    rinne: "咱看一彩今天又要開始認真說教了。",
+    hiiro: "哥哥！認真規劃才是好事！妳也要一起努力！"
+  }
+];
+const haveBrotherTalk = Math.random() < 0.35;
 
-
+const selectedTalk = brotherTalk[
+  Math.floor(Math.random() * brotherTalk.length)
+];
 ["rinne", "hiiro"].forEach(function(character, index) {
-  const replies = greetings[character];
-  const message = replies[Math.floor(Math.random() * replies.length)];
+const replies = greetings[character];
+
+let message;
+
+if (haveBrotherTalk) {
+  message = selectedTalk[character];
+} else {
+  message = replies[Math.floor(Math.random() * replies.length)];
+}
 
   setTimeout(function() {
   
