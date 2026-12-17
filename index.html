@@ -552,6 +552,39 @@ async function sendChat(character) {
   messages.scrollTop = messages.scrollHeight;
 }
 
+window.addEventListener("load", function() {
+  const greetings = {
+    rinne: [
+      "喲～莓君，今天也來啦？咱還以為妳把這裡忘了呢～",
+      "今天的學分進度如何啊？要不要讓咱幫妳看看？",
+      "哈哈，終於有空來休息啦？別把自己逼得太緊喔。",
+      "喂～莓君，今天有沒有好好吃飯啊？可別只顧著讀書。",
+      "咱剛好在這裡打發時間，既然妳來了，就陪咱聊兩句吧？"
+    ],
+    hiiro: [
+      "莓君！歡迎回來！今天也要一起努力喔！",
+      "今天有沒有什麼值得開心的事情呢？我想聽！",
+      "莓君！如果遇到困難，記得可以找我們幫忙！",
+      "我剛剛和哥哥聊到妳呢！哥哥說妳最近很努力！",
+      "今天也要加油！不過休息也是很重要的喔！"
+    ]
+  };
+
+  const character = Math.random() < 0.5 ? "rinne" : "hiiro";
+  const replies = greetings[character];
+  const message = replies[Math.floor(Math.random() * replies.length)];
+
+  setTimeout(function() {
+    const messages = document.getElementById("chat-messages");
+    const bubble = document.createElement("div");
+
+    bubble.className = "chat-bubble " + character;
+    bubble.textContent = message;
+
+    messages.appendChild(bubble);
+    messages.scrollTop = messages.scrollHeight;
+  }, 1500);
+});
 
   </script>
 
