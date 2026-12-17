@@ -623,40 +623,41 @@ window.addEventListener("load", function() {
     ]
   };
 
-  const character = Math.random() < 0.5 ? "rinne" : "hiiro";
+
+["rinne", "hiiro"].forEach(function(character, index) {
   const replies = greetings[character];
   const message = replies[Math.floor(Math.random() * replies.length)];
 
   setTimeout(function() {
     const bubble = document.getElementById(character + "-greeting");
 
-if (bubble) {
-  bubble.textContent = message;
-  bubble.style.display = "block";
-  bubble.style.cursor = "pointer";
-alert("泡泡已經成功執行！");
- 
-let currentMessage = message;
+    if (bubble) {
+      bubble.textContent = message;
+      bubble.style.display = "block";
+      bubble.style.cursor = "pointer";
 
-bubble.onclick = function() {
-  let newMessage;
+      let currentMessage = message;
 
-  do {
-    newMessage = replies[
-      Math.floor(Math.random() * replies.length)
-    ];
-  } while (newMessage === currentMessage);
+      bubble.onclick = function() {
+        let newMessage;
 
-  currentMessage = newMessage;
-  bubble.textContent = newMessage;
+        do {
+          newMessage = replies[
+            Math.floor(Math.random() * replies.length)
+          ];
+        } while (newMessage === currentMessage);
 
-  bubble.style.animation = "none";
-  bubble.offsetHeight;
-  bubble.style.animation = "bubbleAppear 0.4s ease";
-};
+        currentMessage = newMessage;
+        bubble.textContent = newMessage;
 
-}
-  }, 1500);
+        bubble.style.animation = "none";
+        bubble.offsetHeight;
+        bubble.style.animation = "bubbleAppear 0.4s ease";
+      };
+    }
+  }, 1500 + index * 1000);
+});
+
 });
 
   </script>
