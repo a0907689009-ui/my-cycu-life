@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>♡ My CYCU Life ♡</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Noto Sans TC", sans-serif;
+      color: #72505D;
+      background: linear-gradient(135deg, #FFF8F5, #FCE4EC, #F8DCE8);
+    }
+
+    header {
+      text-align: center;
+      padding: 55px 20px 30px;
+    }
+
+    .ribbon {
+      color: #D28AA7;
+      font-size: 15px;
+      letter-spacing: 5px;
+    }
+
+    h1 {
+      margin: 15px 0 8px;
+      font-size: clamp(30px, 6vw, 48px);
+      color: #B86F8D;
+      letter-spacing: 3px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      letter-spacing: 2px;
+      color: #9A7181;
+    }
+
+    .container {
+      width: min(900px, 90%);
+      margin: 20px auto 60px;
+    }
+
+    .welcome {
+      background: rgba(255,255,255,0.75);
+      border: 1px solid #F2D2DF;
+      border-radius: 25px;
+      padding: 35px 25px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(180,120,150,0.12);
+    }
+
+    .welcome h2 {
+      color: #C17E9B;
+      margin-top: 0;
+    }
+
+    .welcome p {
+      line-height: 2;
+      font-size: 15px;
+    }
+
+    .characters {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    .character {
+      background: rgba(255,255,255,0.8);
+      border: 1px solid #F1D0DE;
+      border-radius: 22px;
+      padding: 25px 15px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: #F9E1EA;
+      border: 3px solid white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 38px;
+    }
+
+    .character h3 {
+      color: #B86F8D;
+      margin: 8px 0;
+    }
+
+    .character p {
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .start-button {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 13px 32px;
+      border-radius: 30px;
+      background: #D99AB4;
+      color: white;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .start-button:hover {
+      background: #BD7895;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      font-size: 12px;
+      color: #A98796;
+    }
+
+    @media (max-width: 550px) {
+      .characters {
+        grid-template-columns: 1fr;
+      }
+    }
+    /* ===== 背景漂浮 Emoji ===== */
+
+.emoji-float-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-emoji {
+  position: absolute;
+  bottom: -60px;
+  left: var(--left);
+  font-size: var(--size);
+  opacity: 0;
+  animation: floatUp var(--duration) linear infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(-55vh) translateX(35px) rotate(20deg);
+  }
+  100% {
+    transform: translateY(-115vh) translateX(-25px) rotate(-20deg);
+    opacity: 0;
+  }
+}
+
+header,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+  </style>
+</head>
+
+<body>
+  <div class="emoji-float-layer" aria-hidden="true">
+    <span class="floating-emoji">🌸</span>
+    <span class="floating-emoji">🎀</span>
+    <span class="floating-emoji">🍓</span>
+    <span class="floating-emoji">✨</span>
+    <span class="floating-emoji">💗</span>
+    <span class="floating-emoji">🍒</span>
+    <span class="floating-emoji">🫧</span>
+    <span class="floating-emoji">📚</span>
+    <span class="floating-emoji">🌷</span>
+    <span class="floating-emoji">⭐</span>
+    <span class="floating-emoji">🦋</span>
+    <span class="floating-emoji">💌</span>
+  </div>
+
+  <header>
+    <div class="ribbon">୨୧ WELCOME TO MY LITTLE WORLD ୨୧</div>
+  <header>
+    <div class="ribbon">୨୧ WELCOME TO MY LITTLE WORLD ୨୧</div>
+    <h1>♡ My CYCU Life ♡</h1>
+    <div class="subtitle">
+      Personal Academic Audit System
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="welcome">
+      <h2>✧ 歡迎來到我的大學生活 ✧</h2>
+      <p>
+        從每一堂課開始，慢慢累積屬於自己的大學回憶。<br>
+        讓我們一起整理學分、規劃未來，朝畢業的方向前進吧！
+      </p>
+      <a class="start-button" href="#characters">
+        開始我的大學生活 ♡
+      </a>
+    </section>
+
+    <section class="characters" id="characters">
+
+      <div class="character">
+        <div class="avatar">🍀</div>
+        <h3>天城燐音</h3>
+        <p>
+          「喂～學分可別算錯了啊。<br>
+          咱可不想看妳畢業前手忙腳亂呢！」
+        </p>
+      </div>
+
+      <div class="character">
+        <div class="avatar">❤️</div>
+        <h3>天城一彩</h3>
+        <p>
+          「我們一起努力吧！<br>
+          我相信妳一定能順利畢業的！」
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    Made with ♡ for my university life
+  </footer>
+
+</body>
+</html>
