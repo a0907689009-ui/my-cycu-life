@@ -513,16 +513,16 @@ both: [
     };
 
  
-function sendChat(character) {
+
+async function sendChat(character) {
   const messages = document.getElementById("chat-messages");
 
   if (character === "both") {
     const conversations = chatReplies.both;
-    const conversation = conversations[
-      Math.floor(Math.random() * conversations.length)
-    ];
+    const conversation =
+      conversations[Math.floor(Math.random() * conversations.length)];
 
-    conversation.forEach((line) => {
+    for (const line of conversation) {
       const bubble = document.createElement("div");
 
       if (line.startsWith("燐音：")) {
@@ -533,9 +533,11 @@ function sendChat(character) {
 
       bubble.textContent = line;
       messages.appendChild(bubble);
-    });
+      messages.scrollTop = messages.scrollHeight;
 
-    messages.scrollTop = messages.scrollHeight;
+      await new Promise(resolve => setTimeout(resolve, 1000));
+    }
+
     return;
   }
 
@@ -549,6 +551,7 @@ function sendChat(character) {
   messages.appendChild(bubble);
   messages.scrollTop = messages.scrollHeight;
 }
+
 
   </script>
 
