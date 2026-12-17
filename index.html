@@ -265,6 +265,105 @@ footer {
   --duration: 14s;
   --delay: 9s;
 }
+    
+/* ===== 天城兄弟聊天室 ===== */
+
+#chat-widget {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 9999;
+  font-family: inherit;
+}
+
+#chat-toggle {
+  background: linear-gradient(135deg, #F5C6D6, #E9A5BD);
+  color: #72505D;
+  border: 2px solid white;
+  border-radius: 30px;
+  padding: 13px 22px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 15px #d99ab855;
+}
+
+#chat-box {
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: 65px;
+  width: 320px;
+  max-width: calc(100vw - 40px);
+  background: #FFF8F5;
+  border: 2px solid #F5C6D6;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px #9d647533;
+  overflow: hidden;
+}
+
+.chat-header {
+  background: linear-gradient(135deg, #F5C6D6, #E9A5BD);
+  color: #72505D;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+}
+
+.chat-header button {
+  background: transparent;
+  border: none;
+  color: #72505D;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+#chat-messages {
+  padding: 15px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.chat-bubble {
+  padding: 11px 13px;
+  border-radius: 15px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.chat-bubble.rinne {
+  background: #F8DCE7;
+  color: #72505D;
+  margin-right: 25px;
+}
+
+.chat-bubble.hiiro {
+  background: #FCECCF;
+  color: #72505D;
+  margin-left: 25px;
+}
+
+.chat-options {
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: center;
+}
+
+.chat-options button {
+  background: white;
+  border: 1px solid #E9A5BD;
+  border-radius: 20px;
+  padding: 8px 12px;
+  color: #72505D;
+  cursor: pointer;
+  font-size: 12px;
+}
+
   </style>
 </head>
 
@@ -335,7 +434,86 @@ footer {
 
   <footer>
     Made with ♡ for my university life
+
   </footer>
+
+  <!-- 天城兄弟聊天室 -->
+  <div id="chat-widget">
+    <button id="chat-toggle" onclick="toggleChat()">
+      ♡ 兄弟聊天室
+    </button>
+
+    <div id="chat-box">
+      <div class="chat-header">
+        <span>♡ 天城兄弟的休息室 ♡</span>
+        <button onclick="toggleChat()">×</button>
+      </div>
+
+      <div id="chat-messages">
+        <div class="chat-bubble rinne">
+          <b>燐音：</b>喂～莓君，終於想起咱們啦？
+        </div>
+        <div class="chat-bubble hiiro">
+          <b>一彩：</b>歡迎妳！今天也一起努力吧！
+        </div>
+      </div>
+
+      <div class="chat-options">
+        <button onclick="sendChat('rinne')">找燐音聊天</button>
+        <button onclick="sendChat('hiiro')">找一彩聊天</button>
+        <button onclick="sendChat('both')">讓兄弟鬥嘴</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 聊天室互動功能 -->
+  <script>
+    function toggleChat() {
+      const chatBox = document.getElementById("chat-box");
+
+      if (chatBox.style.display === "block") {
+        chatBox.style.display = "none";
+      } else {
+        chatBox.style.display = "block";
+      }
+    }
+
+    const chatReplies = {
+      rinne: [
+        "喂～莓君，今天學分整理得怎麼樣了？",
+        "咱可不會替妳寫作業啊……不過可以幫妳看看。",
+        "別慌嘛，事情一件一件處理就好。",
+        "哼，咱只是剛好有空陪妳而已。"
+      ],
+      hiiro: [
+        "莓君！今天也要加油喔！",
+        "如果遇到困難，我們可以一起想辦法！",
+        "一步一步來，一定能順利畢業的！",
+        "我覺得今天的妳也很努力呢！"
+      ],
+      both: [
+        "燐音：喂，一彩，你是不是又太認真了？",
+        "一彩：可是哥哥！努力完成目標不是很好嗎？",
+        "燐音：哈哈哈，真是拿你沒辦法。",
+        "一彩：那我們一起替莓君加油吧！"
+      ]
+    };
+
+    function sendChat(character) {
+      const messages = document.getElementById("chat-messages");
+      const replies = chatReplies[character];
+      const reply = replies[Math.floor(Math.random() * replies.length)];
+
+      const bubble = document.createElement("div");
+      bubble.className = "chat-bubble " +
+        (character === "hiiro" ? "hiiro" : "rinne");
+
+      bubble.textContent = reply;
+      messages.appendChild(bubble);
+      messages.scrollTop = messages.scrollHeight;
+    }
+  </script>
 
 </body>
 </html>
