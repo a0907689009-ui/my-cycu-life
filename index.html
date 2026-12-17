@@ -491,28 +491,65 @@ footer {
         "如果遇到困難，我們可以一起想辦法！",
         "一步一步來，一定能順利畢業的！",
         "我覺得今天的妳也很努力呢！"
-      ],
-      both: [
-        "燐音：喂，一彩，你是不是又太認真了？",
-        "一彩：可是哥哥！努力完成目標不是很好嗎？",
-        "燐音：哈哈哈，真是拿你沒辦法。",
-        "一彩：那我們一起替莓君加油吧！"
-      ]
+   ],
+both: [
+  [
+    "燐音：喂，一彩，你是不是又在盯著莓君的學分表看了？",
+    "一彩：是的！我在想，怎麼樣才能讓莓君順利畢業！",
+    "燐音：哈哈哈，你也太認真了吧？這種事得慢慢來啊。",
+    "一彩：可是哥哥，早點做好規劃不是很好嗎？",
+    "燐音：是是是，咱知道啦。莓君，別把自己逼得太緊。",
+    "一彩：沒錯！我們會陪妳一起努力的！"
+  ],
+  [
+    "一彩：哥哥！妳看，莓君今天又完成了一項工作！",
+    "燐音：喂喂，這有什麼好大驚小怪的？",
+    "一彩：可是值得慶祝啊！努力應該要受到稱讚！",
+    "燐音：哈哈哈，說得也是。莓君，幹得不錯嘛。",
+    "一彩：哥哥也覺得很棒，對吧？",
+    "燐音：咱可沒說錯吧？"
+  ]
+]
     };
 
-    function sendChat(character) {
-      const messages = document.getElementById("chat-messages");
-      const replies = chatReplies[character];
-      const reply = replies[Math.floor(Math.random() * replies.length)];
+ 
+function sendChat(character) {
+  const messages = document.getElementById("chat-messages");
 
+  if (character === "both") {
+    const conversations = chatReplies.both;
+    const conversation = conversations[
+      Math.floor(Math.random() * conversations.length)
+    ];
+
+    conversation.forEach((line) => {
       const bubble = document.createElement("div");
-      bubble.className = "chat-bubble " +
-        (character === "hiiro" ? "hiiro" : "rinne");
 
-      bubble.textContent = reply;
+      if (line.startsWith("燐音：")) {
+        bubble.className = "chat-bubble rinne";
+      } else {
+        bubble.className = "chat-bubble hiiro";
+      }
+
+      bubble.textContent = line;
       messages.appendChild(bubble);
-      messages.scrollTop = messages.scrollHeight;
-    }
+    });
+
+    messages.scrollTop = messages.scrollHeight;
+    return;
+  }
+
+  const replies = chatReplies[character];
+  const reply = replies[Math.floor(Math.random() * replies.length)];
+
+  const bubble = document.createElement("div");
+  bubble.className = "chat-bubble " + character;
+  bubble.textContent = reply;
+
+  messages.appendChild(bubble);
+  messages.scrollTop = messages.scrollHeight;
+}
+
   </script>
 
 </body>
