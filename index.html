@@ -939,6 +939,83 @@ if (haveBrotherTalk) {
   <button type="button" id="add-course">♡ 新增課程 ♡</button>
 
 </div>
+<!-- ♡ 已新增的課程 ♡ -->
+<div class="course-list">
+
+  <h3>♡ 我的修課紀錄 ♡</h3>
+
+  <div id="course-list">
+  </div>
+
+</div>
 </section>
+<!-- ♡ 課程管理 JavaScript ♡ -->
+<script>
+// ♡ 儲存課程資料 ♡
+let courses = JSON.parse(localStorage.getItem("myCourses")) || [];
+  // ♡ 顯示課程清單 ♡
+function renderCourses() {
+
+  const list = document.getElementById("course-list");
+
+  list.innerHTML = "";
+
+  if (courses.length === 0) {
+    list.textContent = "目前還沒有課程紀錄。";
+    return;
+  }
+
+  courses.forEach(function(course) {
+
+    const item = document.createElement("div");
+
+    item.className = "course-item";
+
+    item.textContent =
+      course.semester + "｜" +
+      course.name + "｜" +
+      course.credits + " 學分｜成績：" +
+      course.grade;
+
+    list.appendChild(item);
+
+  });
+
+}
+
+// 網頁開啟時顯示已儲存的課程
+renderCourses();
+  // ♡ 新增課程功能 ♡
+document.getElementById("add-course").addEventListener("click", function() {
+
+  const semester = document.getElementById("semester").value;
+  const name = document.getElementById("course-name").value.trim();
+  const credits = Number(document.getElementById("course-credits").value);
+  const grade = Number(document.getElementById("course-grade").value);
+  const category = document.getElementById("course-category").value;
+
+  if (!name || !credits || !grade) {
+    alert("請完整填寫課程名稱、學分數和成績喔！");
+    return;
+  }
+
+  const course = {
+    semester: semester,
+    name: name,
+    credits: credits,
+    grade: grade,
+    category: category
+  };
+
+  courses.push(course);
+
+  localStorage.setItem("myCourses", JSON.stringify(courses));
+
+  renderCourses();
+
+  alert("課程新增成功！♡");
+
+});
+</script>
 </body>
 </html>
