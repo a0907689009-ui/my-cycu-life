@@ -523,6 +523,52 @@ footer {
   color: #72505D;
   font-size: 16px;
 }
+/* ♡ 新增課程表單 ♡ */
+.course-form {
+  background: #FCE8EF;
+  border-radius: 20px;
+  padding: 25px;
+  margin: 25px auto;
+  max-width: 600px;
+  text-align: left;
+}
+
+.course-form h3 {
+  color: #C8799B;
+  text-align: center;
+}
+
+.course-form label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 6px;
+  color: #72505D;
+  font-weight: bold;
+}
+
+.course-form input,
+.course-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 2px solid #F5C6D6;
+  border-radius: 12px;
+  background: #FFF8F5;
+  color: #72505D;
+  font-size: 16px;
+}
+
+.course-form button {
+  display: block;
+  margin: 25px auto 0;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 20px;
+  background: #E9A5BD;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
   </style>
 </head>
 
@@ -866,6 +912,31 @@ if (haveBrotherTalk) {
     <option value="117-1">大四上（117-1）</option>
     <option value="117-2">大四下（117-2）</option>
   </select>
+<!-- ♡ 新增課程 ♡ -->
+<div class="course-form">
+
+  <h3>♡ 新增一門課程 ♡</h3>
+
+  <label for="course-name">課程名稱</label>
+  <input type="text" id="course-name" placeholder="例如：漢語語言學概論">
+
+  <label for="course-credits">學分數</label>
+  <input type="number" id="course-credits" min="1" max="6" placeholder="例如：2">
+
+  <label for="course-grade">成績</label>
+  <input type="number" id="course-grade" min="0" max="100" placeholder="例如：85">
+
+  <label for="course-category">課程類別</label>
+  <select id="course-category">
+    <option value="common">共同必修</option>
+    <option value="general-basic">通識基礎必修</option>
+    <option value="general-extended">通識延伸選修</option>
+    <option value="major-required">系必修</option>
+    <option value="major-elective">本系選修</option>
+    <option value="free-elective">自由選修</option>
+  </select>
+
+  <button type="button" id="add-course">♡ 新增課程 ♡</button>
 
 </div>
 </section>
