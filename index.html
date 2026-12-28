@@ -501,6 +501,28 @@ footer {
 .course-manager p {
   line-height: 1.8;
 }
+/* ♡ 學期選擇器 ♡ */
+.semester-selector {
+  margin: 25px auto;
+}
+
+.semester-selector label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: bold;
+  color: #C8799B;
+}
+
+.semester-selector select {
+  width: 80%;
+  max-width: 400px;
+  padding: 12px;
+  border: 2px solid #F5C6D6;
+  border-radius: 15px;
+  background: #FFF8F5;
+  color: #72505D;
+  font-size: 16px;
+}
   </style>
 </head>
 
@@ -830,7 +852,22 @@ if (haveBrotherTalk) {
 
   <h2>♡ My Course Manager ♡</h2>
   <p>記錄每一學期的努力，慢慢累積屬於自己的學分吧！</p>
+<div class="semester-selector">
 
+  <label for="semester">選擇學期：</label>
+
+  <select id="semester">
+    <option value="114-1">大一上（114-1）</option>
+    <option value="114-2">大一下（114-2）</option>
+    <option value="115-1">大二上（115-1）</option>
+    <option value="115-2">大二下（115-2）</option>
+    <option value="116-1">大三上（116-1）</option>
+    <option value="116-2">大三下（116-2）</option>
+    <option value="117-1">大四上（117-1）</option>
+    <option value="117-2">大四下（117-2）</option>
+  </select>
+
+</div>
 </section>
 </body>
 </html>
