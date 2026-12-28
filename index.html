@@ -410,6 +410,78 @@ footer {
     transform: translateY(0);
   }
 }
+/* ♡ 畢業學分儀表板 ♡ */
+.dashboard {
+  background: #FFF8F5;
+  border: 2px solid #F5C6D6;
+  border-radius: 25px;
+  padding: 30px;
+  margin: 35px auto;
+  max-width: 900px;
+  color: #72505D;
+  text-align: center;
+}
+
+.dashboard h2 {
+  color: #C8799B;
+}
+
+.credit-overview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.credit-card {
+  background: #FCE8EF;
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.credit-card p {
+  font-size: 28px;
+  font-weight: bold;
+  color: #C8799B;
+}
+
+.progress-bar {
+  background: #F5DCE6;
+  height: 15px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#graduation-progress {
+  background: #E9A5BD;
+  width: 0%;
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.5s;
+}
+
+.credit-categories {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.credit-categories div {
+  background: #FCE8EF;
+  padding: 15px;
+  border-radius: 15px;
+}
+
+@media (max-width: 600px) {
+  .credit-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .credit-categories {
+    grid-template-columns: 1fr;
+  }
+}
   </style>
 </head>
 
@@ -692,6 +764,47 @@ if (haveBrotherTalk) {
 });
 
   </script>
+<!-- ♡ 畢業學分儀表板 ♡ -->
+<section class="dashboard" id="dashboard">
 
+  <h2>♡ My Graduation Dashboard ♡</h2>
+  <p>一起努力，朝畢業前進吧！</p>
+
+  <div class="credit-overview">
+    <div class="credit-card">
+      <h3>已取得學分</h3>
+      <p id="earned-credits">0</p>
+    </div>
+
+    <div class="credit-card">
+      <h3>尚缺學分</h3>
+      <p id="remaining-credits">128</p>
+    </div>
+
+    <div class="credit-card">
+      <h3>畢業總學分</h3>
+      <p>128</p>
+    </div>
+  </div>
+
+  <h3>♡ 畢業進度 ♡</h3>
+  <div class="progress-bar">
+    <div id="graduation-progress"></div>
+  </div>
+
+  <p id="progress-text">0 / 128 學分</p>
+
+  <h3>♡ 學分分類 ♡</h3>
+
+  <div class="credit-categories">
+    <div>共同必修：6 學分</div>
+    <div>通識基礎必修：16 學分</div>
+    <div>通識延伸選修：12 學分</div>
+    <div>系必修：57 學分</div>
+    <div>本系選修：20 學分</div>
+    <div>自由選修：17 學分</div>
+  </div>
+
+</section>
 </body>
 </html>
